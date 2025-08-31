@@ -1,0 +1,10 @@
+{% extends 'academia/base.html' %}
+{% block content %}
+
+<h2>Cursos</h2>
+    <ul>
+        {% for curso in cursos %}
+            <li><a href="/curso/{{ curso.pk }}/">{{ curso.nombre }}</a></li>
+        {% endfor %}
+    </ul>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'academia/base.html' %}
+{% block content %}
+
+<h2>Programas</h2>
+    <ul>
+        {% for programa in programas %}
+            <li><a href="/programa/{{ programa.pk }}/">{{ programa.nombre }}</a></li>
+        {% endfor %}
+    </ul>
+{% endblock %}

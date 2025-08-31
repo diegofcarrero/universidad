@@ -1,0 +1,15 @@
+{% extends 'academia/base.html' %}
+{% block content %}
+
+<h2>{{ estudiante }}</h2>
+    <p>Correo: {{ estudiante.correo }}</p>
+    <p>Programa: {{ estudiante.programa }}</p>
+
+
+<h3>Cursos inscritos</h3>
+    <ul>
+        {% for m in estudiante.matriculas.all %}
+            <li>{{ m.curso }} — {{ m.estado }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

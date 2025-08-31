@@ -1,0 +1,14 @@
+{% extends 'academia/base.html' %}
+{% block content %}
+<h2>{{ programa.nombre }}</h2>
+    <p>Código: {{ programa.codigo }}</p>
+    <p>{{ programa.descripcion }}</p>
+
+
+<h3>Cursos</h3>
+    <ul>
+        {% for curso in programa.cursos.all %}
+            <li>{{ curso.nombre }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
