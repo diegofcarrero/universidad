@@ -12,6 +12,7 @@ class Programa(models.Model):
         return f"{self.codigo} — {self.nombre}"
 
 class Curso(models.Model):
+    codigo = models.CharField(max_length=20, unique=True)
     nombre = models.CharField(max_length=100)
     programa = models.ForeignKey("Programa", on_delete=models.CASCADE, null=True, blank=True)
 
@@ -24,6 +25,7 @@ class Curso(models.Model):
 
 class Estudiante(models.Model):
     nombres = models.CharField(max_length=60)
+    apellidos = models.CharField(max_length=60)
     correo = models.EmailField(unique=True)
     programa = models.ForeignKey(Programa, on_delete=models.SET_NULL, null=True, blank=True, related_name='estudiantes')
 
