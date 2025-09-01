@@ -1,38 +1,23 @@
-from django.shortcuts import render, get_object_or_404, redirect
-from .models import Programa, Curso, Estudiante, Matricula
-from .forms import MatriculaForm
-
+# universidad/views.py
+from django.shortcuts import render
 
 def lista_programas(request):
-    programas = Programa.objects.all()
-    return render(request, "academia/lista_programas.html", {"programas": programas})
-
-def detalle_programa(request, pk):
-    programa = get_object_or_404(Programa, pk=pk)
-    return render(request, "academia/detalle_programa.html", {"programa": programa})
+    return render(request, "universidad/lista_programas.html")
 
 def lista_cursos(request):
-    cursos = Curso.objects.all()
-    return render(request, "academia/lista_cursos.html", {"cursos": cursos})
-
-def detalle_curso(request, pk):
-    curso = get_object_or_404(Curso, pk=pk)
-    return render(request, "academia/detalle_curso.html", {"curso": curso})
+    return render(request, "universidad/lista_cursos.html")
 
 def lista_estudiantes(request):
-    estudiantes = Estudiante.objects.all()
-    return render(request, "academia/lista_estudiantes.html", {"estudiantes": estudiantes})
+    return render(request, "universidad/lista_estudiantes.html")
 
-def detalle_estudiante(request, pk):
-    estudiante = get_object_or_404(Estudiante, pk=pk)
-    return render(request, "academia/detalle_estudiante.html", {"estudiante": estudiante})
+def detalle_programa(request, id):
+    return render(request, "universidad/detalle_programa.html", {"id": id})
+
+def detalle_curso(request, id):
+    return render(request, "universidad/detalle_curso.html", {"id": id})
+
+def detalle_estudiante(request, id):
+    return render(request, "universidad/detalle_estudiante.html", {"id": id})
 
 def registrar_matricula(request):
-    if request.method == "POST":
-        form = MatriculaForm(request.POST)
-    if form.is_valid():
-        form.save()
-        return redirect("lista_estudiantes")
-    else:
-        form = MatriculaForm()
-        return render(request, "academia/registrar_matricula.html", {"form": form})
+    return render(request, "universidad/registrar_matricula.html")
