@@ -2,9 +2,16 @@
 {% block content %}
 
 <h2>Estudiantes</h2>
-    <ul>
-        {% for estudiante in estudiantes %}
-            <li><a href="/estudiante/{{ estudiante.pk }}/">{{ estudiante }}</a></li>
-        {% endfor %}
-    </ul>
+<ul>
+    {% for E in estudiantes %}
+        <li>
+            <a href="{% url 'universidad:detalle_estudiante' E.pk %}">
+                {{ E.id }} - {{ E.nombre }} - {{ E.estado }}
+            </a>
+        </li>
+    {% empty %}
+        <li>No hay estudiantes disponibles.</li>
+    {% endfor %}
+</ul>
+
 {% endblock %}
