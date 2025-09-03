@@ -1,7 +1,10 @@
 from django.urls import path
 from . import views
 
+app_name = "universidad"
+
 urlpatterns = [
+    path("", views.home, name="home"),
     path("programas/", views.lista_programas, name="lista_programas"),
     path("programas/<int:id>/", views.detalle_programa, name="detalle_programa"),
     path("cursos/", views.lista_cursos, name="lista_cursos"),
@@ -10,3 +13,4 @@ urlpatterns = [
     path("estudiantes/<int:id>/", views.detalle_estudiante, name="detalle_estudiante"),
     path("matricula/registrar/", views.registrar_matricula, name="registrar_matricula"),
 ]
+

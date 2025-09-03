@@ -1,15 +1,23 @@
-{% extends 'universidad/base.html' %}
+{% extends "universidad/base.html" %}
 {% block content %}
 
-<h2>{{ curso.nombre }}</h2>
-    <p>Código: {{ curso.codigo }}</p>
-    <p>Créditos: {{ curso.creditos }}</p>
+<h2>Detalle del Curso</h2>
+<p><strong>Código:</strong> {{ curso.codigo }}</p>
+<p><strong>Nombre:</strong> {{ curso.nombre }}</p>
+<p><strong>Programa:</strong> {{ curso.programa.nombre|default:"Sin programa" }}</p>
 
+<h3>Estudiantes matriculados:</h3>
+<ul>
+    {% for matricula in curso.matriculas.all %}
+        <li>
+            {{ matricula.estudiante.apellidos }}, {{ matricula.estudiante.nombres }}
+            — Estado: {{ matricula.estado }}{% if matricula.nota %}, Nota: {{ matricula.nota }}{% endif %}
+        </li>
+    {% empty %}
+        <li>No hay estudiantes matriculados en este curso.</li>
+    {% endfor %}
+</ul>
 
-<h3>Estudiantes matriculados</h3>
-    <ul>
-        {% for m in curso.matriculas.all %}
-            <li>{{ m.estudiante }} — {{ m.estado }}</li>
-        {% endfor %}
-    </ul>
+<a href="{% url 'universidad:lista_cursos' %}">Volver a la lista de cursos</a>
+
 {% endblock %}

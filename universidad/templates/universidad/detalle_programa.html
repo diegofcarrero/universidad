@@ -1,14 +1,29 @@
-{% extends 'universidad/base.html' %}
+{% extends "universidad/base.html" %}
 {% block content %}
-<h2>{{ programa.nombre }}</h2>
-    <p>Código: {{ programa.codigo }}</p>
-    <p>{{ programa.descripcion }}</p>
 
+<h2>Detalle del Programa</h2>
+<p><strong>Código:</strong> {{ programa.codigo }}</p>
+<p><strong>Nombre:</strong> {{ programa.nombre }}</p>
+<p><strong>Descripción:</strong> {{ programa.descripcion|default:"Sin descripción" }}</p>
 
-<h3>Cursos</h3>
-    <ul>
-        {% for curso in programa.cursos.all %}
-            <li>{{ curso.nombre }}</li>
-        {% endfor %}
-    </ul>
+<h3>Estudiantes en este programa:</h3>
+<ul>
+    {% for estudiante in programa.estudiantes.all %}
+        <li>{{ estudiante.apellidos }}, {{ estudiante.nombres }} ({{ estudiante.correo }})</li>
+    {% empty %}
+        <li>No hay estudiantes en este programa.</li>
+    {% endfor %}
+</ul>
+
+<h3>Cursos en este programa:</h3>
+<ul>
+    {% for curso in programa.curso_set.all %}
+        <li>{{ curso.codigo }} — {{ curso.nombre }}</li>
+    {% empty %}
+        <li>No hay cursos en este programa.</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'universidad:lista_programas' %}">Volver a la lista de programas</a>
+
 {% endblock %}

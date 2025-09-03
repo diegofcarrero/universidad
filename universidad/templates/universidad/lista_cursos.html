@@ -1,10 +1,20 @@
-{% extends 'universidad/base.html' %}
+{% extends "universidad/base.html" %}
 {% block content %}
 
 <h2>Cursos</h2>
-    <ul>
-        {% for curso in cursos %}
-            <li><a href="/curso/{{ curso.pk }}/">{{ curso.nombre }}</a></li>
-        {% endfor %}
-    </ul>
+<ul>
+    {% for curso in cursos %}
+        <li>
+            <a href="{% url 'universidad:detalle_curso' curso.id %}">
+                {{ curso.codigo }} — {{ curso.nombre }}
+            </a>
+            {% if curso.programa %}
+                ({{ curso.programa.nombre }})
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>No hay cursos disponibles.</li>
+    {% endfor %}
+</ul>
+
 {% endblock %}

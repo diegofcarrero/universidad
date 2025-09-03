@@ -3,6 +3,48 @@
 {% block title %}Inicio - Universidad{% endblock %}
 
 {% block content %}
-  <h1>Bienvenido al sistema de gestión universitaria</h1>
-  <p>Selecciona una opción en el menú de navegación.</p>
+  <h1 class="mb-4">Bienvenido al sistema de gestión universitaria</h1>
+  <p class="lead">Selecciona una opción para comenzar:</p>
+
+  <div class="row mt-4">
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0">
+        <div class="card-body text-center">
+          <h5 class="card-title">📚 Programas</h5>
+          <p class="card-text">Consulta y gestiona los programas académicos.</p>
+          <a href="{% url 'universidad:lista_programas' %}" class="btn btn-primary">Ver programas</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0">
+        <div class="card-body text-center">
+          <h5 class="card-title">📖 Cursos</h5>
+          <p class="card-text">Explora los cursos disponibles en cada programa.</p>
+          <a href="{% url 'universidad:lista_cursos' %}" class="btn btn-success">Ver cursos</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0">
+        <div class="card-body text-center">
+          <h5 class="card-title">👩‍🎓 Estudiantes</h5>
+          <p class="card-text">Gestiona la información de los estudiantes.</p>
+          <a href="{% url 'universidad:lista_estudiantes' %}" class="btn btn-warning">Ver estudiantes</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm border-0">
+        <div class="card-body text-center">
+          <h5 class="card-title">📝 Matrículas</h5>
+          <p class="card-text">Registra y administra matrículas de los cursos.</p>
+          <a href="{% url 'universidad:registrar_matricula' %}" class="btn btn-danger">Registrar matrícula</a>
+        </div>
+      </div>
+    </div>
+  </div>
 {% endblock %}

@@ -1,13 +1,16 @@
-{% extends 'universidad/base.html' %}
+{% extends "universidad/base.html" %}
 {% block content %}
 
 <h2>Estudiantes</h2>
 <ul>
-    {% for E in estudiantes %}
+    {% for estudiante in estudiantes %}
         <li>
-            <a href="{% url 'universidad:detalle_estudiante' E.pk %}">
-                {{ E.id }} - {{ E.nombre }} - {{ E.estado }}
+            <a href="{% url 'universidad:detalle_estudiante' estudiante.id %}">
+                {{ estudiante.apellidos }}, {{ estudiante.nombres }} — {{ estudiante.correo }}
             </a>
+            {% if estudiante.programa %}
+                ({{ estudiante.programa.nombre }})
+            {% endif %}
         </li>
     {% empty %}
         <li>No hay estudiantes disponibles.</li>
